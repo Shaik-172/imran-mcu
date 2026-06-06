@@ -1,0 +1,122 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-cyan-glow: var(--cyan-glow);
+  --color-electric: var(--electric);
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.08 0.02 250);
+  --foreground: oklch(0.98 0.01 240);
+  --card: oklch(0.12 0.03 250 / 0.6);
+  --card-foreground: oklch(0.98 0.01 240);
+  --popover: oklch(0.1 0.02 250);
+  --popover-foreground: oklch(0.98 0.01 240);
+  --primary: oklch(0.72 0.22 230);
+  --primary-foreground: oklch(0.08 0.02 250);
+  --secondary: oklch(0.18 0.04 250);
+  --secondary-foreground: oklch(0.98 0.01 240);
+  --muted: oklch(0.16 0.03 250);
+  --muted-foreground: oklch(0.65 0.03 240);
+  --accent: oklch(0.85 0.18 200);
+  --accent-foreground: oklch(0.08 0.02 250);
+  --destructive: oklch(0.65 0.25 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.3 0.05 240 / 0.4);
+  --input: oklch(0.2 0.04 250);
+  --ring: oklch(0.72 0.22 230);
+  --electric: oklch(0.7 0.25 240);
+  --cyan-glow: oklch(0.85 0.18 200);
+  --gradient-hero: radial-gradient(ellipse at center, oklch(0.18 0.1 240 / 0.6) 0%, transparent 70%);
+  --gradient-glow: linear-gradient(135deg, oklch(0.72 0.22 230), oklch(0.85 0.18 200));
+  --shadow-glow: 0 0 60px oklch(0.72 0.22 230 / 0.4);
+  --shadow-cyan: 0 0 40px oklch(0.85 0.18 200 / 0.5);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-display);
+    overflow-x: hidden;
+  }
+}
+
+@utility glass {
+  background: linear-gradient(135deg, oklch(0.18 0.04 250 / 0.5), oklch(0.12 0.03 250 / 0.3));
+  backdrop-filter: blur(20px);
+  border: 1px solid oklch(0.5 0.1 230 / 0.2);
+}
+
+@utility glow-text {
+  text-shadow: 0 0 20px oklch(0.72 0.22 230 / 0.6), 0 0 40px oklch(0.85 0.18 200 / 0.3);
+}
+
+@utility glow-border {
+  box-shadow: 0 0 30px oklch(0.72 0.22 230 / 0.4), inset 0 0 20px oklch(0.85 0.18 200 / 0.1);
+}
+
+@utility grid-bg {
+  background-image:
+    linear-gradient(oklch(0.5 0.15 230 / 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(0.5 0.15 230 / 0.08) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+@keyframes float-board {
+  0%, 100% { transform: translateY(0) rotateY(-8deg); }
+  50% { transform: translateY(-20px) rotateY(8deg); }
+}
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.05); }
+}
+@keyframes spin-slow {
+  from { transform: rotate(0deg); } to { transform: rotate(360deg); }
+}
+@keyframes trace-flow {
+  0% { stroke-dashoffset: 1000; }
+  100% { stroke-dashoffset: 0; }
+}
+@keyframes data-flow {
+  0% { transform: translateX(-100%); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateX(100%); opacity: 0; }
+}
+
+@utility animate-float-board { animation: float-board 8s ease-in-out infinite; }
+@utility animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+@utility animate-spin-slow { animation: spin-slow 30s linear infinite; }
+@utility animate-data-flow { animation: data-flow 3s linear infinite; }
