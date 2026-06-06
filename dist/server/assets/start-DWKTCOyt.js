@@ -1,4 +1,4 @@
-import { c as createMiddleware } from "./server-Ck2igg2P.js";
+import { c as createMiddleware } from "./server-DQA8AtLz.js";
 import { r as renderErrorPage } from "../server.js";
 import "node:async_hooks";
 import "h3-v2";
